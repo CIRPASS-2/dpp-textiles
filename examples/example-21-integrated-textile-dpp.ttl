@@ -1,0 +1,251 @@
+# Example 21 - integrated, synthetic and non-normative Textile DPP graph for one
+# fictional cotton-polyester jacket. All product, actor, identifier, laboratory,
+# event, measurement and score values are invented. No production DPP, conducted
+# test, certification, substance classification or regulatory compliance is claimed.
+#
+# The graph instantiates terms from all twelve active Textile modules; it does not
+# show every term or DPP obligation. Some CORE terms are outside the bounded MIREOT
+# closure: ACTOR, CON, LCA and P_DPP definitions are in dependencies/current-core/;
+# IDENT is not supplied with this package. See examples/README.md.
+@prefix ex: <https://example.org/cirpass-textile/demo-jacket/> .
+@prefix dpp: <https://w3id.org/eudpp#> .
+@prefix txt: <https://w3id.org/eudpp/textile-core#> .
+@prefix txtcs: <https://w3id.org/eudpp/textile-codelists#> .
+@prefix txtcon: <https://w3id.org/eudpp/textile-connector#> .
+@prefix txtstr: <https://w3id.org/eudpp/textile-structure#> .
+@prefix txtdur: <https://w3id.org/eudpp/textile-durability#> .
+@prefix txtass: <https://w3id.org/eudpp/textile-assessment#> .
+@prefix txtind: <https://w3id.org/eudpp/textile-indicator#> .
+@prefix txtam: <https://w3id.org/eudpp/textile-associated-materials#> .
+@prefix txtamcs: <https://w3id.org/eudpp/textile-associated-materials-codelists#> .
+@prefix txtprc: <https://w3id.org/eudpp/textile-process#> .
+@prefix txtctx: <https://w3id.org/eudpp/textile-context#> .
+@prefix txtrep: <https://w3id.org/eudpp/textile-repairability#> .
+@prefix txtrec: <https://w3id.org/eudpp/textile-recyclability#> .
+@prefix txtsoc: <https://w3id.org/eudpp/textile-soc#> .
+@prefix schema: <https://schema.org/> .
+@prefix si: <https://si-digital-framework.org/SI#> .
+@prefix units: <https://si-digital-framework.org/SI/units/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# 1. Product and CORE identity. Item level is a demonstration choice, not a rule.
+# The product identifier and the passport identifier are separate resources.
+ex:jacket a txt:TextileApparel ;
+    rdfs:label "Synthetic cotton-polyester jacket"@en ;
+    dpp:productName "Demo jacket" ;
+    txt:hasTextileApparelProductType txtcs:jacketOrCoat ;
+    txt:hasTextileFibreMassFraction ex:textileFraction ;
+    txt:hasFibreCompositionComponent ex:cottonConstituent, ex:polyesterConstituent ;
+    dpp:hasDPP ex:passport ;
+    dpp:hasUniqueProductIdentifier ex:productId ;
+    dpp:hasManufacturer ex:manufacturer ;
+    dpp:hasFacility ex:facility ;
+    dpp:hasProperty ex:weight ;
+    dpp:hasProductGroup ex:demonstrationProductGroup ;
+    txtam:hasNonTextileComponent ex:zipper ;
+    txtam:hasPackagingMaterial ex:packaging ;
+    txtdur:hasDurabilityAspect ex:durability ;
+    txtdur:hasObservedPerformanceParameter ex:dimensionAspect, ex:spiralityAspect ;
+    txtdur:hasObservedDegradationPhenomenon ex:pilling ;
+    txtind:hasIndicator ex:robustnessScore ;
+    txtprc:hasCareInstruction ex:careInstruction ;
+    txtprc:hasEndOfLifeInstruction ex:endOfLifeInstruction ;
+    txtrep:hasLifeExtensionInterventionAspect ex:repairability ;
+    txtrep:hasRepairService ex:repairService ;
+    txtrep:hasRepairGuidance ex:repairGuidance ;
+    txtrep:hasRepairabilityAssessment ex:repairAssessment ;
+    txtrec:hasRecyclabilityAspect ex:recyclability ;
+    txtrec:hasRecyclabilityAssessment ex:recyclingAssessment ;
+    txtrec:hasRecycledContentAspect ex:recycledAspect ;
+    txtrec:hasRecycledContentDeclaration ex:productRecycledDeclaration ;
+    dpp:hasSubstancePresence ex:presence ;
+    txtsoc:hasPart ex:outerFabricMaterialGroup ;
+    dpp:hasLCAStudy ex:lcaStudy .
+
+ex:passport a dpp:DPP ; dpp:appliesToProduct ex:jacket ;
+    dpp:hasDigitalProductPassportId ex:passportId ; dpp:hasIssuer ex:manufacturer ;
+    dpp:granularity "item" ; dpp:dppUrl "https://example.org/cirpass-textile/demo-jacket/passport"^^xsd:anyURI .
+ex:passportId a dpp:DPPIdentifier ; dpp:identifierValue "DEMO-PASSPORT-001" ; rdfs:comment "Synthetic placeholder, not a registry-assigned identifier."@en .
+ex:productId a dpp:ProductIdentifier ; dpp:identifierValue "DEMO-JACKET-ITEM-001" ; dpp:hasGranularity dpp:item ; dpp:hasScheme ex:demoProductIdentifierScheme .
+ex:demoProductIdentifierScheme a dpp:ProductIdentifierScheme ; rdfs:label "Fictional example-only identifier scheme"@en .
+ex:manufacturer a dpp:Actor ; dpp:actorName "Fictional Textile Manufacturer" ;
+    dpp:hasUniqueOperatorIdentifier ex:manufacturerId ; schema:email "manufacturer@example.org" ;
+    schema:address ex:address .
+ex:address a schema:PostalAddress ; rdfs:label "Synthetic address, not a real location"@en ; schema:streetAddress "1 Example Street" ; schema:addressLocality "Example City" ; schema:postalCode "00000" ; schema:addressCountry "XX" .
+ex:manufacturerId a dpp:ActorIdentifier ; dpp:identifierValue "DEMO-OPERATOR-001" .
+ex:facility a dpp:Facility ; rdfs:label "Synthetic manufacturing facility"@en ;
+    dpp:hasUniqueFacilityIdentifier ex:facilityId .
+ex:facilityId a dpp:FacilityIdentifier ; dpp:identifierValue "DEMO-FACILITY-001" .
+ex:demonstrationProductGroup a dpp:ClassificationCode ; dpp:codeValue "DEMO-APPAREL" ; dpp:codeSet "https://example.org/cirpass-textile/demo-classification"^^xsd:anyURI ; rdfs:comment "Fictional classification; not an official ESPR code."@en .
+ex:weight a dpp:Weight ; dpp:numericalValue 1.00 ; dpp:hasMeasurementUnit units:kilogram .
+
+# 2. Composition and physical product structure: 0.96 kg textile and 0.04 kg trims.
+# Fibre composition is relative to textile fibre mass, not gross product mass.
+ex:textileFraction a txtcon:QuantitativeValue ; txtcon:numericValue 0.96 ; txtcon:hasMeasurementUnit units:one .
+ex:cottonConstituent a txt:FibreCompositionComponent ; txt:hasFibreType txtcs:cotton ; txt:hasFibreMassFraction ex:cottonFraction .
+ex:polyesterConstituent a txt:FibreCompositionComponent ; txt:hasFibreType txtcs:polyester ; txt:hasFibreMassFraction ex:polyesterFraction ;
+    txtrec:hasRecycledContentDeclaration ex:constituentRecycledDeclaration .
+ex:cottonFraction a txtcon:QuantitativeValue ; txtcon:numericValue 0.60 ; txtcon:hasMeasurementUnit units:one .
+ex:polyesterFraction a txtcon:QuantitativeValue ; txtcon:numericValue 0.40 ; txtcon:hasMeasurementUnit units:one .
+ex:fabric a txt:Fabric ; dpp:isComponentOf ex:jacket ; txtstr:hasStructuralCharacteristic ex:surfaceDensity .
+ex:yarn a txt:Yarn ; dpp:isComponentOf ex:fabric .
+ex:fibre a txt:TextileFibre ; dpp:isComponentOf ex:yarn .
+ex:surfaceDensity a txtstr:FabricMassPerUnitArea ; txtstr:characteristicOf ex:fabric ; txtstr:hasCharacteristicValue ex:surfaceDensityValue .
+ex:surfaceDensityValue a txtcon:QuantitativeValue ; txtcon:numericValue 0.24 ;
+    txtcon:hasMeasurementUnit [ a si:UnitProduct ; si:hasLeftUnitTerm units:kilogram ;
+        si:hasRightUnitTerm [ a si:UnitPower ; si:hasUnitBase units:metre ; si:hasNumericExponent "-2"^^xsd:short ] ] .
+
+# 3. Associated materials (physical trim is not asserted to be a CORE Product).
+ex:zipper a txtam:NonTextileComponent ; txtam:hasNonTextileComponentType txtamcs:zipper ; txtam:hasComponentMaterial ex:metal .
+ex:metal a dpp:MaterialOfComposition ; dpp:hasMaterialType ex:metalType .
+ex:metalType a dpp:MaterialType ; rdfs:label "Metal"@en .
+ex:packaging a txtam:PackagingMaterial ; txtam:hasPackagingMaterialType txtamcs:cardboardPackagingMaterial .
+
+# 4. Manufacturing process type and execution; care/end-of-life instructions are not events.
+ex:weavingType a txtprc:WeavingProcess ; txtprc:hasFabricManufacturingMethod txtprc:weavingMethod .
+ex:weavingExecution a txtprc:TextileProcessExecution ; txtprc:executesProcessType ex:weavingType ;
+    txtprc:concernsProduct ex:fabric ; txtprc:producesOutput ex:fabric .
+ex:dyeType a txtprc:DyeingProcess .
+ex:dyeExecution a txtprc:TextileProcessExecution ; txtprc:executesProcessType ex:dyeType ;
+    txtprc:concernsProduct ex:fabric ; txtprc:usesChemicalSubstance ex:dye ;
+    txtprc:hasProcessParameterSetting ex:dyeTemperatureSetting .
+ex:dye a txtam:TextileChemicalSubstance ; txtam:hasTextileChemicalFunction txtamcs:dye .
+ex:dyeTemperature a txtprc:DyeingTemperature .
+ex:dyeTemperatureSetting a txtprc:ProcessParameterSetting ; txtprc:settingForProcessParameter ex:dyeTemperature ; txtprc:hasQuantitativeValue ex:dyeTemperatureValue .
+ex:dyeTemperatureValue a txtcon:QuantitativeValue ; txtcon:numericValue 60.0 ; txtcon:hasMeasurementUnit units:degreeCelsius .
+ex:careInstruction a txtprc:DigitalTextileCareInstruction ; dpp:webLink "https://example.org/demo/care"^^xsd:anyURI ; txtprc:hasCareSymbol txtprc:flatDripDrying .
+ex:endOfLifeInstruction a txtprc:DigitalTextileEndOfLifeInstruction ; dpp:webLink "https://example.org/demo/end-of-life"^^xsd:anyURI .
+
+# 5. Durability, test execution, assessed aspects and derived indicator.
+# Spirality is an illustrative instance of a generic deformation parameter,
+# not a dedicated ontology class or agreed controlled test code.
+ex:durability a txtdur:IntrinsicDurability .
+ex:dimensionAspect a txtdur:DimensionalStability .
+ex:spiralityAspect a txtdur:DeformationPerformanceParameter ; rdfs:label "Spirality after laundering"@en .
+ex:pilling a txtdur:Pilling .
+ex:washMethod a txtass:TestMethod ; txtass:measuresPerformanceParameter ex:dimensionAspect, ex:spiralityAspect ;
+    dcterms:description "Fictional laundering and dimensional inspection procedure."@en .
+ex:cycleParameter a txtass:NumberOfCycles .
+ex:cycleSetting a txtass:MeasurementParameterSetting ; txtass:settingForParameter ex:cycleParameter ; txtass:hasParameterValue ex:cycleValue .
+ex:cycleValue a txtcon:QuantitativeValue ; txtcon:numericValue 5.0 ; txtcon:hasMeasurementUnit units:one .
+ex:washTest a txtass:TestExecution ; txtass:assessesProduct ex:jacket ; txtass:appliesMethod ex:washMethod ;
+    txtass:assessesPerformanceParameter ex:dimensionAspect, ex:spiralityAspect ; txtass:hasParameterSetting ex:cycleSetting ;
+    txtass:producesResult ex:dimensionResult, ex:spiralityResult .
+ex:dimensionResult a txtass:MeasurementResult ; txtass:resultOfAssessment ex:washTest ; txtass:resultForAssessedAspect ex:dimensionAspect ;
+    txtass:hasMeasuredValue ex:dimensionValue .
+ex:dimensionValue a txtcon:QuantitativeValue ; txtcon:numericValue 0.02 ; txtcon:hasMeasurementUnit units:one ; rdfs:comment "Illustrative magnitude of relative length change, 2 %."@en .
+ex:spiralityResult a txtass:MeasurementResult ; txtass:resultOfAssessment ex:washTest ; txtass:resultForAssessedAspect ex:spiralityAspect ;
+    txtass:hasMeasuredValue ex:spiralityValue .
+ex:spiralityValue a txtcon:QuantitativeValue ; txtcon:numericValue 0.01 ; txtcon:hasMeasurementUnit units:one ; rdfs:comment "Illustrative relative spirality, 1%; computation method not prescribed."@en .
+ex:inspectionMethod a txtass:AssessmentMethod ; dcterms:description "Synthetic visual inspection."@en .
+ex:inspection a txtass:AssessmentExecution ; txtass:assessesProduct ex:jacket ; txtass:appliesMethod ex:inspectionMethod ; txtass:producesResult ex:visualResult .
+ex:visualResult a txtass:MeasurementResult ; txtass:resultOfAssessment ex:inspection ; txtass:resultForAssessedAspect ex:pilling ;
+    txtass:hasTextualValue "Minor visible surface pills; illustrative observation, no normative grade." .
+ex:robustnessMethod a txtass:RobustnessAssessment .
+ex:robustnessScore a txtind:RobustnessScore ; txtind:isIndicatorOf ex:jacket ; txtind:concernsDurabilityAspect ex:durability ;
+    txtind:derivedFrom ex:dimensionResult, ex:spiralityResult, ex:visualResult ; txtind:derivedUsingMethod ex:robustnessMethod ;
+    txtind:hasQuantitativeValue ex:robustnessValue ; txtind:calculationDescription "Illustrative assigned score; a formal scoring rule is not asserted." .
+ex:robustnessValue a txtcon:QuantitativeValue ; txtcon:numericValue 8.0 ; txtcon:hasMeasurementUnit units:one .
+
+# 6. Context and shared reference period.
+ex:period a txtcon:ReferencePeriod ; txtcon:periodStart "2025-01-01T00:00:00Z"^^xsd:dateTime ; txtcon:periodEnd "2025-12-31T23:59:59Z"^^xsd:dateTime .
+ex:washObservation a txtctx:TextileContextObservation ; txtctx:observationOf ex:jacket ; txtctx:hasContextFactorType txtctx:washingFrequency ;
+    txtctx:hasQuantitativeValue ex:annualWashes ; txtctx:hasReferencePeriod ex:period .
+ex:annualWashes a txtcon:QuantitativeValue ; txtcon:numericValue 12.0 ; txtcon:hasMeasurementUnit units:one .
+
+# 7. Repairability, service and repair event of the same item. The event is undated:
+# ex:zipper is the originally fitted component and ex:replacementZipper only an event
+# input, so the graph does not state which zipper is currently fitted.
+ex:repairability a txtrep:Repairability .
+ex:repairActor a dpp:Actor ; dpp:actorName "Fictional Repair Service" ; schema:email "repair@example.org" ; txtrep:hasRepairActorType txtrep:companyRepairActor .
+ex:repairType a txtprc:RepairProcess .
+ex:repairGuidance a txtrep:DigitalRepairGuidance ; dpp:webLink "https://example.org/demo/zipper-repair"^^xsd:anyURI ;
+    txtrep:coversPriorityElementType txtrep:zipperRepairElement ; txtrep:supportsProcessType ex:repairType .
+ex:repairService a txtrep:RepairService ; txtrep:providedBy ex:repairActor ; txtrep:providesGuidance ex:repairGuidance ; txtrep:supportsProcessType ex:repairType .
+ex:zipperFailure a txtdur:ZipperFailure .
+ex:priorityElement a txtrep:PriorityRepairElement ; txtrep:hasElementType txtrep:zipperRepairElement ; txtrep:refersToComponent ex:zipper ; txtrep:addressesFailureMode ex:zipperFailure .
+ex:repairAssessment a txtrep:RepairabilityAssessment ; txtrep:assessesRepairabilityOf ex:jacket ; txtrep:considersProcessType ex:repairType ;
+    txtrep:considersRepairService ex:repairService ; txtrep:hasPriorityRepairElement ex:priorityElement ; txtass:producesResult ex:repairResult .
+ex:repairResult a txtrep:RepairabilityAssessmentResult ; txtass:resultOfAssessment ex:repairAssessment ; txtrep:canBeDisassembledWithoutDamage true .
+ex:repairEvent a txtrep:TextileRepairEvent ; txtprc:executesProcessType ex:repairType ; txtprc:concernsProduct ex:jacket ;
+    txtrep:hasRepairActionType txtrep:zipperReplacementAction ; txtrep:addressesFailureMode ex:zipperFailure ; txtrep:usesSpareComponent ex:replacementZipper .
+ex:replacementZipper a txtam:NonTextileComponent ; txtam:hasNonTextileComponentType txtamcs:zipper .
+
+# 8. Recyclability and route-specific scoring (not a regulatory score).
+ex:recyclability a txtrec:Recyclability .
+ex:mechanicalRoute a txtrec:MechanicalRecyclingRoute ; txtrec:requiresRouteStage ex:collection, ex:sorting, ex:preparation ;
+    txtrec:usesRecyclingProcessType ex:mechanicalRecyclingType ; txtrec:hasRecyclingLoop txtrec:fibreToFibreRecycling .
+ex:mechanicalRecyclingType a txtprc:MechanicalRecyclingProcess .
+ex:collection a txtrec:CollectionForRecyclingProcess ; txtrec:usesCollectionScheme txtrec:dropOffCollectionScheme .
+ex:sorting a txtrec:SortingForRecyclingProcess ; txtrec:usesSortingTechnique txtrec:hybridSortingTechnique .
+ex:preparation a txtrec:PreparationForRecyclingProcess ; txtrec:usesPreTreatmentTechnique txtrec:manualSeparationPreTreatment .
+ex:recyclingMethod a txtrec:RecyclabilityScoringMethod ; txtrec:hasScoringRule ex:collectionRule ; txtrec:hasMinimumScoreValue ex:zero ; txtrec:hasMaximumScoreValue ex:one .
+ex:collectionRule a txtrec:RecyclabilityScoringRule ; txtrec:ruleEvaluatesCriterion txtrec:effectiveCollectionCriterion ; txtrec:awardsScoreValue ex:one .
+ex:zero a txtcon:QuantitativeValue ; txtcon:numericValue 0.0 ; txtcon:hasMeasurementUnit units:one .
+ex:one a txtcon:QuantitativeValue ; txtcon:numericValue 1.0 ; txtcon:hasMeasurementUnit units:one .
+ex:recyclingAssessment a txtrec:RecyclabilityAssessment ; txtass:appliesMethod ex:recyclingMethod ; txtrec:assessesRecyclabilityOf ex:jacket ;
+    txtrec:assessesRecyclingRoute ex:mechanicalRoute ; txtass:producesResult ex:recyclingResult .
+ex:recyclingResult a txtrec:RecyclabilityAssessmentResult ; txtass:resultOfAssessment ex:recyclingAssessment ; txtrec:resultForRecyclingRoute ex:mechanicalRoute ;
+    txtrec:hasCriterionResult ex:collectionResult, ex:sortingResult, ex:preparationResult, ex:feedstockResult, ex:disruptionResult ;
+    txtrec:hasRecyclabilityScore ex:recyclingScore ; txtrec:hasRecyclabilityBarrier ex:zipperBarrier .
+ex:collectionResult a txtrec:RecyclabilityCriterionResult ; txtrec:evaluatesCriterion txtrec:effectiveCollectionCriterion ; txtrec:hasCriterionOutcome txtrec:criterionSatisfied ; txtrec:resultForRecyclingRoute ex:mechanicalRoute .
+ex:sortingResult a txtrec:RecyclabilityCriterionResult ; txtrec:evaluatesCriterion txtrec:sortabilityCriterion ; txtrec:hasCriterionOutcome txtrec:criterionSatisfied ; txtrec:resultForRecyclingRoute ex:mechanicalRoute .
+ex:preparationResult a txtrec:RecyclabilityCriterionResult ; txtrec:evaluatesCriterion txtrec:preparationForRecyclingCriterion ; txtrec:hasCriterionOutcome txtrec:criterionPartlySatisfied ; txtrec:resultForRecyclingRoute ex:mechanicalRoute .
+ex:feedstockResult a txtrec:RecyclabilityCriterionResult ; txtrec:evaluatesCriterion txtrec:fibreFeedstockUseCriterion ; txtrec:hasCriterionOutcome txtrec:criterionPartlySatisfied ; txtrec:resultForRecyclingRoute ex:mechanicalRoute .
+ex:disruptionResult a txtrec:RecyclabilityCriterionResult ; txtrec:evaluatesCriterion txtrec:disruptiveElementAbsenceCriterion ; txtrec:hasCriterionOutcome txtrec:criterionNotSatisfied ; txtrec:resultForRecyclingRoute ex:mechanicalRoute .
+ex:zipperBarrier a txtrec:RecyclabilityBarrier ; txtrec:hasBarrierType txtrec:nonTextileComponentBarrier ; txtrec:refersToNonTextileComponent ex:zipper ; txtrec:barrierAppliesToRoute ex:mechanicalRoute .
+ex:recyclingScore a txtrec:RecyclabilityScore ; txtind:hasQuantitativeValue ex:recyclingScoreValue ;
+    txtind:derivedUsingMethod ex:recyclingMethod ; txtind:derivedFrom ex:collectionResult ;
+    rdfs:comment "Synthetic 0-1 score from the collection criterion only. It does not summarise the other four criterion outcomes and is not a JRC scoring implementation."@en .
+ex:recyclingScoreValue a txtcon:QuantitativeValue ; txtcon:numericValue 1.0 ; txtcon:hasMeasurementUnit units:one .
+
+# Recycled content: separate product-reference mass excluding trims and constituent mass.
+# Gross weight = 1.00 kg; product reference excluding trims = 0.96 kg.
+# Post-consumer recycled polyester = 0.24 kg; 0.24 / 0.96 = 0.25.
+# Polyester constituent = 0.96 * 0.40 = 0.384 kg; 0.24 / 0.384 = 0.625.
+ex:recycledAspect a txtrec:RecycledContent .
+ex:productRecycledDeclaration a txtrec:RecycledContentDeclaration ; txtrec:hasRecycledContentSource txtrec:postConsumerRecycledContent ;
+    txtrec:hasRecycledContentMassFractionValue ex:productRecycledFraction ; txtrec:hasReferenceProductMassValue ex:productMass ; txtrec:hasRecycledMaterialMassValue ex:recycledMass .
+ex:constituentRecycledDeclaration a txtrec:RecycledContentDeclaration ; txtrec:hasRecycledContentSource txtrec:postConsumerRecycledContent ;
+    txtrec:hasRecycledContentMassFractionValue ex:constituentRecycledFraction ; txtrec:hasReferenceMaterialMassValue ex:polyesterMass ; txtrec:hasRecycledMaterialMassValue ex:recycledMass .
+ex:productRecycledFraction a txtcon:QuantitativeValue ; txtcon:numericValue 0.25 ; txtcon:hasMeasurementUnit units:one .
+ex:constituentRecycledFraction a txtcon:QuantitativeValue ; txtcon:numericValue 0.625 ; txtcon:hasMeasurementUnit units:one .
+ex:productMass a txtcon:QuantitativeValue ; txtcon:numericValue 0.96 ; txtcon:hasMeasurementUnit units:kilogram ; rdfs:comment "Product reference mass excluding trims, under the illustrated recycled-content method."@en .
+ex:polyesterMass a txtcon:QuantitativeValue ; txtcon:numericValue 0.384 ; txtcon:hasMeasurementUnit units:kilogram .
+ex:recycledMass a txtcon:QuantitativeValue ; txtcon:numericValue 0.24 ; txtcon:hasMeasurementUnit units:kilogram .
+
+# 9. Substance presence with separately typed substance, context and measurement.
+# A fictional identity and qualification, not a statement about any real chemical.
+ex:presence a txtsoc:TextileSubstanceOfConcernPresenceContext ; dpp:concernsSubstance ex:reportedSubstance ;
+    dpp:hasApplicableQualification ex:qualification ; dpp:isSubstancePresenceOf ex:jacket ; dpp:hasConcentration ex:concentration ;
+    txtsoc:hasLocationInformation ex:location ; txtsoc:hasThresholdEvaluation ex:thresholdEvaluation ;
+    dpp:hasSafeUseInstruction ex:safeUse ; dpp:hasRecyclingInstruction ex:socRecycling ; txtsoc:hasTextileHandlingInformation ex:safeUse, ex:socRecycling .
+ex:reportedSubstance a txtam:TextileChemicalSubstance ; txtsoc:substanceIdentifier "DEMO-SUBSTANCE-001" .
+ex:qualification a dpp:SoCQualificationAssertion ; dpp:hasSoCCriterion dpp:CriterionA ; dpp:qualifiesSubstance ex:reportedSubstance ;
+    txtsoc:qualificationSource "Fictional example qualification, no regulatory determination." .
+# A fabric-based reporting group holding both fibres, so not a fibre constituent:
+# TextileFibreCompositionMaterialGroup would infer a third FibreCompositionComponent.
+ex:outerFabricMaterialGroup a txtsoc:TextileMaterialGroup ; rdfs:label "Outer fabric reporting group"@en .
+ex:location a txtsoc:LocationInformation ; txtsoc:hasTextileLocationType txtsoc:coatingOrFinishLocation ;
+    txtsoc:locationDescriptor "Synthetic finish on outer fabric." ; txtsoc:refersToProductPartForLocation ex:outerFabricMaterialGroup .
+ex:concentration a txtsoc:TextileConcentrationInformation ; dpp:hasMeasurementUnit dpp:massFractionUnit ; dpp:numericalValue 0.0008 ;
+    txtsoc:analyticalMethod "Fictional analytical method" ; txtsoc:hasApplicableRegulatoryThreshold ex:threshold ;
+    txtsoc:hasConcentrationReferenceBasis txtsoc:MaterialGroupMassBasis ; txtsoc:hasConcentrationReportingLevel txtsoc:MaterialLevel ;
+    txtsoc:refersToProductPartForConcentration ex:outerFabricMaterialGroup .
+ex:threshold a txtsoc:NonExemptionThreshold ; txtsoc:hasThresholdQuantitativeValue ex:thresholdValue ; txtsoc:thresholdNote "Fictional threshold used only to illustrate comparison." .
+ex:thresholdValue a txtsoc:ExactThresholdValue ; txtcon:numericValue 0.001 ; txtcon:hasMeasurementUnit dpp:massFractionUnit .
+ex:thresholdEvaluation a txtsoc:ThresholdEvaluation ; txtsoc:evaluatesAgainstThreshold ex:threshold ; txtsoc:evaluatesConcentrationInformation ex:concentration ;
+    txtsoc:hasThresholdEvaluationResult txtsoc:BelowThreshold ; txtsoc:evaluationNote "Illustrative numeric comparison only." .
+ex:safeUse a txtsoc:TextileSoCHandlingInformation ; txtsoc:hasInstructionType txtsoc:SafeUseInstructionType ; txtsoc:instructionContent "Fictional safe-use instruction for demonstration only." .
+ex:socRecycling a txtsoc:TextileSoCHandlingInformation ; txtsoc:hasInstructionType txtsoc:RecyclingInstructionType ; txtsoc:instructionContent "Consult the relevant operator and substance rules before recycling." .
+
+# 10. CORE LCA 3.1 example, explicitly outside the default Textile closure.
+# followsPEFCR names the rules document of this fictional study; it is not a
+# compliance declaration. No complete or conducted LCA is claimed.
+ex:lcaStudy a dpp:LCAStudy ; dpp:hasLCIAResult ex:carbonFootprint ; dpp:followsPEFCR <https://example.org/textile/issue10#PEFCRApparelFootwearV31> ; dcterms:description "Synthetic graph example, not a conducted LCA."@en .
+ex:carbonFootprint a dpp:CarbonFootprint ; dpp:quantifiesIndicator dpp:ind_EF_climateChange ; dpp:amount "12.0"^^xsd:double ;
+    rdfs:comment "Fictional total: 12 kg CO2-eq per demonstrated jacket; not a verified footprint."@en .
+
+<https://example.org/textile/issue10#PEFCRApparelFootwearV31> a dpp:PEFCR ; rdfs:label "PEFCR Apparel and Footwear v3.1"@en ; dcterms:source <https://environment.ec.europa.eu/news/new-eu-rules-measuring-environmental-impact-clothes-and-shoes-2025-06-25_en> .

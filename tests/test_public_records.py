@@ -59,6 +59,8 @@ def test_protected_resources_and_retained_decision_files_are_byte_unchanged():
     current = {p.relative_to(ROOT).as_posix() for area in PROTECTED
                for p in (ROOT/area).rglob('*') if p.is_file()}
     additions={p for p in current if p.startswith(('docs/widoco/complete/', 'widoco/sections/complete/'))}
+    from scripts.release_metadata import approved_example_additions
+    additions |= approved_example_additions()
     assert names | additions == current | set(RETAINED)
     from scripts.release_documents import verify_generated
     verify_generated(ROOT)

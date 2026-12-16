@@ -136,7 +136,8 @@ def cumulative_protected_hashes(original_names, packaged, areas):
     # #14 reuse, #15 commodity code and #17 care symbols. Pin its entire protected
     # inventory and bytes; never derive an allowlist from the candidate itself.
     names=subprocess.check_output(['git','ls-tree','-r','--name-only',CUMULATIVE_BASELINE,'--',*areas],cwd=ROOT,text=True).splitlines()
-    assert packaged==set(names)|{'examples/README.md'}, 'Protected file inventory changed'
+    from scripts.release_metadata import approved_example_additions
+    assert packaged==set(names)|{'examples/README.md'}|approved_example_additions(ROOT), 'Protected file inventory changed'
     for name,data in git_blobs(CUMULATIVE_BASELINE,names).items():
         if name=='shacl/README.md':
             from migration.refresh_publication import check_shacl_guide

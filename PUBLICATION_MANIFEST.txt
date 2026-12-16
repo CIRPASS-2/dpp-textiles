@@ -646,6 +646,7 @@ examples/example-17-assessment-times-v2.1.0-dev.ttl
 examples/example-18-recycled-content-constituent.ttl
 examples/example-19-reuse-preparation.ttl
 examples/example-20-care-symbols.ttl
+examples/example-21-integrated-textile-dpp.ttl
 examples/issue10-textile-reference-individuals.ttl
 migration/README.md
 migration/attribution-baseline-evidence.json
@@ -848,6 +849,7 @@ tests/test_audit_corrections.py
 tests/test_common_connector_generator.py
 tests/test_core_migration.py
 tests/test_creator_metadata.py
+tests/test_example21_integrated.py
 tests/test_integration_contract.py
 tests/test_issue10_reference.py
 tests/test_issue11_fibre_names.py

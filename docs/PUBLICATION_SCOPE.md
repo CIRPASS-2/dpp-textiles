@@ -10,8 +10,8 @@ Its four RDF downloads represent the canonical network entry point; the merged
 rendering input is temporary, outside the repository and publication package. Full CORE snapshots and
 historical RDF remain reference inputs. Publication remains pending.
 
-The public instance-data area contains [20 numbered illustrative examples and
-one optional reference-individual dataset](../examples/README.md). All 21 Turtle
+The public instance-data area contains [21 numbered illustrative examples and
+one optional reference-individual dataset](../examples/README.md). All 22 Turtle
 files are positive inputs to the public runtime validator; dedicated positive,
 negative and reasoning fixtures remain under `tests/abox_corpus/`. These examples
 are neither complete production DPPs nor regulatory compliance evidence.

@@ -75,7 +75,7 @@ See the [composition guidance](docs/MODELLING_GUIDE.md#issue-12-fibre-compositio
 - [Architecture](docs/ARCHITECTURE.md), [modelling guide](docs/MODELLING_GUIDE.md) and public modelling rationale under `docs/decisions/`.
 - `ontology/` and `mireot/`: the complete bounded Textile network.
 - [Dependencies](docs/DEPENDENCIES.md): relevant upstream snapshots for comparison and provenance.
-- [SHACL profiles](shacl/README.md) and [20 numbered illustrative examples plus one optional reference-individual dataset](examples/README.md).
+- [SHACL profiles](shacl/README.md) and [21 numbered illustrative examples plus one optional reference-individual dataset](examples/README.md).
 - [Diagrams](diagrams/DIAGRAM_INDEX.md): illustrative views with a recomputed inventory.
 - Positive, negative and reasoning fixtures under `tests/abox_corpus/`.
 
@@ -91,7 +91,7 @@ python -B -m pytest -p no:cacheprovider tests -q
 python -B scripts/validate_public.py --full --complete-report
 ```
 
-Runtime validation uses only files inside this directory and makes no remote-import requests. The default command checks RDF parsing, all declared import/version mappings, traceability projection, CSV integrity, public ADR links, manifest membership and SHA-256. The full command additionally checks the 20 numbered illustrative examples and the optional reference-individual dataset (21 RDF files), the original eight positive and eight negative SHACL fixtures, six RDFS/OWL-RL inference scenarios, and a recyclability control without RDFS.
+Runtime validation uses only files inside this directory and makes no remote-import requests. The default command checks RDF parsing, all declared import/version mappings, traceability projection, CSV integrity, public ADR links, manifest membership and SHA-256. The full command additionally checks the 21 numbered illustrative examples and the optional reference-individual dataset (22 RDF files), the original eight positive and eight negative SHACL fixtures, six RDFS/OWL-RL inference scenarios, and a recyclability control without RDFS.
 
 The pytest suite additionally verifies forty-one migration scenarios, source fidelity, historical bytes, positive shape coverage and forbidden entailments. Merge the offline ontology closure with data when executing SHACL. Recyclability requires explicit RDFS inference; an entailment declaration does not itself load the ontology. The three default structural profiles and two optional profiles are selective application constraints, not complete ontology conformance. The complete-report option adds concentration completeness; the assessed-aspect target profile must be selected separately. See the [example guide](examples/README.md) and [profile guide](shacl/README.md). The supplied reasoning checks do not establish complete OWL DL consistency or satisfiability.
 

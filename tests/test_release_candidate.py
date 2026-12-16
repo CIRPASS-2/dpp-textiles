@@ -72,7 +72,7 @@ def test_historical_scientific_example_shape_and_cleanup_inputs_are_preserved():
                 assert (ROOT/member.name).read_bytes() == original, member.name
     current = {p.relative_to(ROOT).as_posix() for area in areas
                for p in (ROOT/area).rglob('*') if p.is_file()}
-    assert current == expected
+    assert current == expected | release.approved_example_additions()
     verify_transition(ROOT)
 
 
@@ -158,8 +158,18 @@ DPP_IDENTITY_CONTRACT_EDITS = {
 }
 
 
-def approved_dpp_contract_bytes(raw, path):
-    for old, new in DPP_IDENTITY_CONTRACT_EDITS.get(path, ()):
+# Exact approved edit admitting the byte-pinned integrated example.
+INTEGRATED_EXAMPLE_CONTRACT_EDITS = {
+    'migration/mat_alignment.py': ((
+        b"    assert packaged==set(names)|{'examples/README.md'}, 'Protected file inventory changed'\n",
+        b'    from scripts.release_metadata import approved_example_additions\n'
+        b"    assert packaged==set(names)|{'examples/README.md'}|approved_example_additions(ROOT), 'Protected file inventory changed'\n"),),
+}
+
+
+def approved_contract_bytes(raw, path):
+    edits = (*DPP_IDENTITY_CONTRACT_EDITS.get(path, ()), *INTEGRATED_EXAMPLE_CONTRACT_EDITS.get(path, ()))
+    for old, new in edits:
         assert raw.count(old) == 1, path
         raw = raw.replace(old, new)
     return raw
@@ -181,7 +191,7 @@ def test_adjustment_preserves_all_canonical_protected_and_individual_documentati
                 original = release.preserved_bytes(original, member.name)
             if member.name == 'catalog-v001.xml':
                 original = release.expected_dpp_catalogue(original)
-            original = approved_dpp_contract_bytes(original, member.name)
+            original = approved_contract_bytes(original, member.name)
             assert (ROOT/member.name).read_bytes() == original, member.name
     assert expected
     # The complete cross-reference body and all diagram nodes/edges are reused.

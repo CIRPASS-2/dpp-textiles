@@ -1,5 +1,5 @@
 """Issue 15: bounded CORE reuse and scope clarification regressions."""
-from scripts.release_metadata import preserved_bytes
+from scripts.release_metadata import approved_example_additions, preserved_bytes
 from migration.issue29_fabric_mass import cumulative_bytes as expected_bytes
 import subprocess
 import pytest
@@ -61,4 +61,5 @@ def test_unrelated_graphs_and_examples_unchanged():
     for directory in ('ontology', 'shacl', 'examples'):
         for path in (ROOT / directory).glob('*.ttl'):
             if path.name in ('textile-core.ttl', 'textile-process.ttl', 'example-20-care-symbols.ttl'): continue
+            if path.relative_to(ROOT).as_posix() in approved_example_additions(): continue
             assert path.read_bytes() == preserved_bytes(expected_bytes(baseline(path.relative_to(ROOT).as_posix()), path.relative_to(ROOT).as_posix()), path.relative_to(ROOT).as_posix())

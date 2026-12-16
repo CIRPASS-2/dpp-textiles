@@ -1,6 +1,6 @@
 # Textile RDF instance examples
 
-This directory contains 20 numbered illustrative examples and one optional
+This directory contains 21 numbered illustrative examples and one optional
 reference-individual dataset for Textile Ontology 2.1.0.
 They show ABox instances, relationships, values and, in some files,
 application-supplied SKOS concepts. They do not define new ontology classes or
@@ -12,7 +12,8 @@ These graphs are not complete production-ready DPPs or regulatory compliance
 evidence. Examples 01 and 09 explicitly say their numeric data are illustrative
 and not extracted from JRC; 10 disclaims regulatory determinations; 11 identifies
 its scoring approach as illustrative; 12-17 explicitly identify synthetic data;
-and 20 disclaims classification of a real product. The remaining graphs present
+20 disclaims classification of a real product; and 21 declares all its data
+synthetic. The remaining graphs present
 example situations without evidence of real product observations. A standard
 identifier or source citation does not establish that a test was performed or
 that a product conforms to that standard. The separate reference dataset cites
@@ -21,7 +22,7 @@ sources for the named references, not for product performance or compliance.
 ## Illustration and automated validation
 
 [The public validator](../scripts/validate_public.py), with `--full`, uses all
-21 Turtle files as positive validation inputs. Each is checked separately with
+22 Turtle files as positive validation inputs. Each is checked separately with
 the offline ontology closure and all three default SHACL profiles, using RDFS
 inference and remote imports disabled. This is not a set of independent module
 unit tests, nor a combined product dataset. Some examples reuse identifiers;
@@ -74,6 +75,7 @@ components and contextual composition entries are different roles. See
 | [18 constituent recycled content](example-18-recycled-content-constituent.ttl) | Shirt composition with two recycled-origin declarations relative to a polyester constituent's mass. | Core, Recyclability, Common | Explicit: MaterialOfComposition. Inherited: Product and MAT composition/type semantics. | R + Q: declaration structure, correct reference-mass property, fractions and mass consistency. |
 | [19 reuse/preparation](example-19-reuse-preparation.ttl) | Non-waste shirt reuse versus discarded-jacket preparation for reuse. | Core, Process, Recyclability | Inherited: Product, including the textile waste resource. | -; legal waste status is not verified. |
 | [20 care symbols](example-20-care-symbols.ttl) | Apparel product with digital instruction and two pilot care-symbol concepts. | Core, Process | Explicit: webLink. Inherited: Product, DigitalInstruction and hasProperty. | -; symbol selection and product suitability are not validated. |
+| [21 integrated Textile DPP](example-21-integrated-textile-dpp.ttl) | One fictional item-level jacket linking composition, structure, process, durability, assessment, indicator, use context, repair, recyclability, recycled content, SoC and LCA data. | All twelve modules | Explicit: product, passport, actor, identifier, composition, SoC and LCA terms, partly outside the active import closure; see the section below. | Q + R + S; also compatible with A and optional concentration completeness. No passport, identifier, actor or LCA constraints. |
 | [Optional reference individuals](issue10-textile-reference-individuals.ttl) | One PEFCR and two testing-standard references; no product, LCA study or compliance claim. | Assessment; optional full CORE LCA definitions | Explicit: PEFCR. Load the relevant CORE graph explicitly; it is outside the active Textile import closure. | No dedicated default instance constraints on these references. |
 
 ## Product-level entry points
@@ -81,10 +83,56 @@ components and contextual composition entries are different roles. See
 Start with **01** for a small product/composition/component graph, **10** for
 explicit Textile + CORE substance reporting, and **18** for product composition
 with CORE material constituents and distinct recycled-content mass bases.
+Use **21** to see all twelve modules connected around one product.
 Each provides a coherent view of an identified illustrative product and selected
 related entities. None supplies a complete production DPP, verified real-product
 identity or regulatory determination. Extending a graph requires agreed product
 granularity, identifiers, evidence and an application-specific exchange scope.
+
+## Integrated product example
+
+Example **21** shows how the twelve active modules connect around one product,
+where the other examples isolate one modelling topic. It is a synthetic,
+non-normative illustration: not a DPP template, an exchange profile, a list of
+required fields, or evidence of a test, certification or legal determination.
+
+| Module | Illustrated by |
+| --- | --- |
+| Core | Apparel type, textile mass fraction, 60/40 fibre composition, fibre-yarn-fabric component chain |
+| Common | Quantitative values with units; reference period |
+| Structure | Fabric mass per unit area |
+| Associated Materials | Zipper and its material, packaging, dye |
+| Process | Weaving and dyeing executions; care and end-of-life instructions |
+| Durability | Intrinsic durability, dimensional stability, deformation, pilling, zipper failure |
+| Assessment | Methods, executions, cycle setting and results bound to assessed aspects |
+| Indicator | Robustness score derived from results using a method |
+| Context | Washing frequency over a reference period |
+| Repairability | Service, guidance, assessment, priority element, repair event |
+| Recyclability | Route, criterion results, barrier, score, two recycled-content declarations |
+| SoC | Presence, qualification, location, concentration, threshold evaluation, handling |
+
+Gross mass is 1.00 kg, of which 0.96 kg is textile and 0.04 kg trims. Fibre
+fractions are relative to the textile mass. The same 0.24 kg of recycled
+polyester is declared twice, on different bases: 0.25 of the 0.96 kg product
+mass excluding trims, and 0.625 of the 0.384 kg polyester constituent.
+
+Validation uses the same offline closure as the other examples. Several CORE
+terms are outside that closure, so default validation does not check them:
+
+- ACTOR, CON, LCA and P_DPP terms (for example `dpp:actorName`,
+  `dpp:hasManufacturer`, `dpp:hasLCAStudy` and `dpp:hasDPP`) are defined in the
+  [reference snapshots](../dependencies/current-core/README.md). Load those
+  sources explicitly to use their axioms.
+- `dpp:identifierValue`, `dpp:hasGranularity`, `dpp:hasScheme`, `dpp:item` and
+  `dpp:ProductIdentifierScheme` belong to CORE IDENT, which is
+  [outside this package](../docs/DEPENDENCIES.md). They were compared with the
+  published IDENT 1.3.0; a consumer must select and pin that module.
+- Postal-address details use Schema.org properties not declared here.
+
+Conformance to the selected profiles establishes neither complete CORE
+validation nor OWL DL consistency. `dpp:followsPEFCR` identifies a rules document
+for a fictional study; it is not a compliance declaration. The repair event is
+undated, so the graph does not state which zipper is currently fitted.
 
 ## Filename versions and package loading
 

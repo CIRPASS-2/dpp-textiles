@@ -25,6 +25,11 @@ longer maps `/2.0.0`. The historical 2.0.0 graph, catalogues and checksums are
 unchanged. Term IRIs, logical axioms, imports and the upstream P_DPP 2.2.0
 reference are unchanged; no CORE dependency was re-extracted.
 
+Integrated example (2026-12-16): example 21 adds one synthetic, non-normative
+jacket graph that uses all twelve active modules together with CORE product,
+passport, actor, identifier, SoC and LCA terms. Ontology modules, MIREOT extracts,
+SHACL profiles, the catalogue and the release version are unchanged.
+
 Compatibility implications of the semantic corrections:
 
 - Issue #26 specialises textile-specific property domains/ranges, including
